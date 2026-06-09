@@ -57,7 +57,7 @@ function Login({ onLogin }) {
       <div className="login-card">
         <div className="login-header">
           <div className="login-icon">
-            <i className="fas fa-hand-holding-usd"></i>
+            <span className="login-icon-emoji">💼</span>
           </div>
           <h1 className="login-title">Gestor Prestamista</h1>
           <p className="login-subtitle">
@@ -68,14 +68,14 @@ function Login({ onLogin }) {
         <form onSubmit={handleSubmit} className="login-form">
           {error && (
             <div className="alert alert-danger" role="alert">
-              <i className="fas fa-exclamation-circle me-2"></i>
+              <span className="emoji-icon me-2">❗</span>
               {error}
             </div>
           )}
 
           <div className="form-group">
             <label htmlFor="username">
-              <i className="fas fa-user me-2"></i>
+              <span className="emoji-icon me-2">👤</span>
               Usuario
             </label>
             <input
@@ -94,7 +94,7 @@ function Login({ onLogin }) {
           {!isLoginMode && (
             <div className="form-group">
               <label htmlFor="nombre_completo">
-                <i className="fas fa-id-card me-2"></i>
+                <span className="emoji-icon me-2">📝</span>
                 Nombre Completo
               </label>
               <input
@@ -112,7 +112,7 @@ function Login({ onLogin }) {
 
           <div className="form-group">
             <label htmlFor="password">
-              <i className="fas fa-lock me-2"></i>
+              <span className="emoji-icon me-2">🔒</span>
               Contraseña
             </label>
             <input
@@ -140,7 +140,7 @@ function Login({ onLogin }) {
               </>
             ) : (
               <>
-                <i className={`fas ${isLoginMode ? 'fa-sign-in-alt' : 'fa-user-plus'} me-2`}></i>
+                <span className="emoji-icon me-2">{isLoginMode ? '🔑' : '🆕'}</span>
                 {isLoginMode ? 'Iniciar Sesión' : 'Registrarse'}
               </>
             )}

@@ -147,7 +147,7 @@ function App({ onLogout }) {
     {
       title: 'Gestión de Clientes',
       description: 'Ver, agregar y administrar clientes',
-      icon: 'fas fa-users',
+      icon: '👥',
       path: '/clientes',
       newPath: '/nuevos-clientes',
       color: 'primary',
@@ -157,7 +157,7 @@ function App({ onLogout }) {
     {
       title: 'Gestión de Préstamos',
       description: 'Administrar préstamos activos e historial',
-      icon: 'fas fa-hand-holding-usd',
+      icon: '💰',
       path: '/prestamos',
       newPath: '/nuevos-prestamos',
       color: 'success',
@@ -167,7 +167,7 @@ function App({ onLogout }) {
     {
       title: 'Gestión de Pagos',
       description: 'Registrar y seguir pagos realizados',
-      icon: 'fas fa-money-bill-wave',
+      icon: '💵',
       path: '/pagos',
       newPath: '/pagos?nuevo=true',
       color: 'warning',
@@ -182,7 +182,7 @@ function App({ onLogout }) {
   menuItems.push({
     title: 'Resumen Financiero',
     description: 'Ve las estadísticas completas y métricas del negocio',
-    icon: 'fas fa-chart-bar',
+    icon: '📊',
     path: '/resumen',
     newPath: '/resumen',
     color: 'info',
@@ -195,7 +195,7 @@ function App({ onLogout }) {
   menuItems.push({
     title: 'Caja Diaria',
     description: 'Consulta ingresos, egresos y saldo de caja',
-    icon: 'fas fa-cash-register',
+    icon: '🏦',
     path: '/caja',
     newPath: '/caja',
     color: 'danger',

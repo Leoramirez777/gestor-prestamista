@@ -159,6 +159,10 @@
   color: #c33;
 }
 
+.emoji-icon {
+  font-family: 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif;
+}
+
 /* Responsive */
 @media (max-width: 576px) {
   .login-card {
