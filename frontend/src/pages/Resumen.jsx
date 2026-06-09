@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import "bootstrap/dist/css/bootstrap.min.css";
 import "../styles/Resumen.css";
@@ -47,6 +47,8 @@ function Resumen() {
   const [loading, setLoading] = useState(true);
   const [periodoDias, setPeriodoDias] = useState(30);
   const [showInfo, setShowInfo] = useState(false);
+  const [hoverInfo, setHoverInfo] = useState({ label: '', desc: '', visible: false });
+  const hoverTimer = useRef(null);
 
   const monedaSelected = useSettingsStore(state => state.moneda);
 
@@ -110,6 +112,46 @@ function Resumen() {
 
   const percentDisplay = (val) => ((val || 0) * 100).toFixed(1) + '%';
 
+  const metricDescriptions = {
+    'Prestado': 'Total de dinero entregado en préstamos sin contar intereses.',
+    'Prestado Con Intereses': 'Monto total esperado a recuperar al finalizar los préstamos, incluidos los intereses.',
+    'Por Cobrar': 'Saldo pendiente que los clientes aún deben pagar.',
+    'Cobrado': 'Total de pagos recibidos hasta la fecha.',
+    'Clientes Activos': 'Número de clientes con préstamos vigentes.',
+    'Tasa de Activación': 'Porcentaje de préstamos que se encuentran activos respecto al total.',
+    'Préstamos Vencidos': 'Préstamos con cuotas atrasadas o fechas de pago vencidas.',
+    'Préstamo Promedio': 'Valor promedio de los préstamos otorgados.',
+    'Comisiones Pagadas': 'Total pagado en comisiones a cobradores o vendedores.',
+    'Ganancias Netas': 'Ganancias luego de descontar costos y comisiones.',
+    'Mis Ganancias Totales': 'Monto total de ganancias asignado a tu usuario.',
+    'Intereses Generados': 'Intereses acumulados generados por los préstamos.',
+    'Tasa Cobro': 'Porcentaje del dinero cobrado respecto al total esperado.',
+    'Monto Esperado': 'Suma que se espera recibir por los pagos pendientes.',
+    'Cantidad de Cuotas': 'Número de cuotas programadas para el período seleccionado.',
+    'Promedio por Cuota': 'Valor promedio de cada cuota.',
+    'Ganancias Esperadas': 'Ganancias proyectadas según cuotas pendientes.',
+    'Ganancias del Período': 'Ganancias estimadas para el período actual seleccionado.'
+  };
+
+  const handleMetricMouseEnter = (label) => {
+    const desc = metricDescriptions[label];
+    if (!desc) return;
+    clearTimeout(hoverTimer.current);
+    setHoverInfo({ label, desc, visible: false });
+    hoverTimer.current = setTimeout(() => {
+      setHoverInfo({ label, desc, visible: true });
+    }, 3000);
+  };
+
+  const handleMetricMouseLeave = () => {
+    clearTimeout(hoverTimer.current);
+    setHoverInfo({ label: '', desc: '', visible: false });
+  };
+
+  useEffect(() => {
+    return () => clearTimeout(hoverTimer.current);
+  }, []);
+
   const renderResumenTab = () => (
     <>
       <div className="section-header mb-3">
@@ -117,30 +159,82 @@ function Resumen() {
       </div>
       <div className="metrics-grid mb-4">
         <div className="metric-row">
-          <div className="metric-cell"><div className="metric-icon-circle yellow"><i className="fas fa-file-contract"></i></div><div className="metric-info"><span className="metric-label">Prestado</span><span className="metric-value">{formatCurrency(summary.monto_total_prestado || 0)}</span></div></div>
-          <div className="metric-cell"><div className="metric-icon-circle green"><i className="fas fa-check-circle"></i></div><div className="metric-info"><span className="metric-label">Prestado Con Intereses</span><span className="metric-value">{formatCurrency(summary.monto_total_esperado || 0)}</span></div></div>
-          <div className="metric-cell"><div className="metric-icon-circle blue"><i className="fas fa-hand-holding-usd"></i></div><div className="metric-info"><span className="metric-label">Por Cobrar</span><span className="metric-value">{formatCurrency(summary.saldo_pendiente_total || 0)}</span></div></div>
-          <div className="metric-cell"><div className="metric-icon-circle purple"><i className="fas fa-cash-register"></i></div><div className="metric-info"><span className="metric-label">Cobrado</span><span className="metric-value">{formatCurrency(summary.monto_total_recaudado || 0)}</span></div></div>
+          <div className="metric-cell metric-hover" onMouseEnter={() => handleMetricMouseEnter('Prestado')} onMouseLeave={handleMetricMouseLeave}>
+            <div className="metric-icon-circle yellow"><i className="fas fa-file-contract"></i></div>
+            <div className="metric-info"><span className="metric-label">Prestado</span><span className="metric-value">{formatCurrency(summary.monto_total_prestado || 0)}</span></div>
+            {hoverInfo.visible && hoverInfo.label === 'Prestado' && <div className="metric-tooltip">{hoverInfo.desc}</div>}
+          </div>
+          <div className="metric-cell metric-hover" onMouseEnter={() => handleMetricMouseEnter('Prestado Con Intereses')} onMouseLeave={handleMetricMouseLeave}>
+            <div className="metric-icon-circle green"><i className="fas fa-check-circle"></i></div>
+            <div className="metric-info"><span className="metric-label">Prestado Con Intereses</span><span className="metric-value">{formatCurrency(summary.monto_total_esperado || 0)}</span></div>
+            {hoverInfo.visible && hoverInfo.label === 'Prestado Con Intereses' && <div className="metric-tooltip">{hoverInfo.desc}</div>}
+          </div>
+          <div className="metric-cell metric-hover" onMouseEnter={() => handleMetricMouseEnter('Por Cobrar')} onMouseLeave={handleMetricMouseLeave}>
+            <div className="metric-icon-circle blue"><i className="fas fa-hand-holding-usd"></i></div>
+            <div className="metric-info"><span className="metric-label">Por Cobrar</span><span className="metric-value">{formatCurrency(summary.saldo_pendiente_total || 0)}</span></div>
+            {hoverInfo.visible && hoverInfo.label === 'Por Cobrar' && <div className="metric-tooltip">{hoverInfo.desc}</div>}
+          </div>
+          <div className="metric-cell metric-hover" onMouseEnter={() => handleMetricMouseEnter('Cobrado')} onMouseLeave={handleMetricMouseLeave}>
+            <div className="metric-icon-circle purple"><i className="fas fa-cash-register"></i></div>
+            <div className="metric-info"><span className="metric-label">Cobrado</span><span className="metric-value">{formatCurrency(summary.monto_total_recaudado || 0)}</span></div>
+            {hoverInfo.visible && hoverInfo.label === 'Cobrado' && <div className="metric-tooltip">{hoverInfo.desc}</div>}
+          </div>
         </div>
         <div className="metric-row mt-3">
-          <div className="metric-cell"><div className="metric-icon-circle red"><i className="fas fa-users"></i></div><div className="metric-info"><span className="metric-label">Clientes Activos</span><span className="metric-value">{summary.prestamos_activos || 0}</span></div></div>
-          <div className="metric-cell"><div className="metric-icon-circle orange"><i className="fas fa-percentage"></i></div><div className="metric-info"><span className="metric-label">Tasa de Activación</span><span className="metric-value">{percentDisplay(summary.activation_rate || 0)}</span></div></div>
-          <div className="metric-cell"><div className="metric-icon-circle gray"><i className="fas fa-exclamation-triangle"></i></div><div className="metric-info"><span className="metric-label">Préstamos Vencidos</span><span className="metric-value">{summary.prestamos_vencidos || 0}</span></div></div>
-          <div className="metric-cell"><div className="metric-icon-circle blue"><i className="fas fa-calculator"></i></div><div className="metric-info"><span className="metric-label">Préstamo Promedio</span><span className="metric-value">{formatCurrency(summary.average_loan_size || 0)}</span></div></div>
+          <div className="metric-cell metric-hover" onMouseEnter={() => handleMetricMouseEnter('Clientes Activos')} onMouseLeave={handleMetricMouseLeave}>
+            <div className="metric-icon-circle red"><i className="fas fa-users"></i></div>
+            <div className="metric-info"><span className="metric-label">Clientes Activos</span><span className="metric-value">{summary.prestamos_activos || 0}</span></div>
+            {hoverInfo.visible && hoverInfo.label === 'Clientes Activos' && <div className="metric-tooltip">{hoverInfo.desc}</div>}
+          </div>
+          <div className="metric-cell metric-hover" onMouseEnter={() => handleMetricMouseEnter('Tasa de Activación')} onMouseLeave={handleMetricMouseLeave}>
+            <div className="metric-icon-circle orange"><i className="fas fa-percentage"></i></div>
+            <div className="metric-info"><span className="metric-label">Tasa de Activación</span><span className="metric-value">{percentDisplay(summary.activation_rate || 0)}</span></div>
+            {hoverInfo.visible && hoverInfo.label === 'Tasa de Activación' && <div className="metric-tooltip">{hoverInfo.desc}</div>}
+          </div>
+          <div className="metric-cell metric-hover" onMouseEnter={() => handleMetricMouseEnter('Préstamos Vencidos')} onMouseLeave={handleMetricMouseLeave}>
+            <div className="metric-icon-circle gray"><i className="fas fa-exclamation-triangle"></i></div>
+            <div className="metric-info"><span className="metric-label">Préstamos Vencidos</span><span className="metric-value">{summary.prestamos_vencidos || 0}</span></div>
+            {hoverInfo.visible && hoverInfo.label === 'Préstamos Vencidos' && <div className="metric-tooltip">{hoverInfo.desc}</div>}
+          </div>
+          <div className="metric-cell metric-hover" onMouseEnter={() => handleMetricMouseEnter('Préstamo Promedio')} onMouseLeave={handleMetricMouseLeave}>
+            <div className="metric-icon-circle blue"><i className="fas fa-calculator"></i></div>
+            <div className="metric-info"><span className="metric-label">Préstamo Promedio</span><span className="metric-value">{formatCurrency(summary.average_loan_size || 0)}</span></div>
+            {hoverInfo.visible && hoverInfo.label === 'Préstamo Promedio' && <div className="metric-tooltip">{hoverInfo.desc}</div>}
+          </div>
         </div>
         <div className="metric-row mt-3">
           {localStorage.getItem('role') === 'admin' ? (
             <>
-              <div className="metric-cell"><div className="metric-icon-circle teal" style={{backgroundColor:'#20c997'}}><i className="fas fa-receipt"></i></div><div className="metric-info"><span className="metric-label">Comisiones Pagadas</span><span className="metric-value">{formatCurrency(summary.total_comisiones_pagadas || 0)}</span></div></div>
-              <div className="metric-cell"><div className="metric-icon-circle dark" style={{backgroundColor:'#343a40'}}><i className="fas fa-coins"></i></div><div className="metric-info"><span className="metric-label">Ganancias Netas</span><span className="metric-value">{formatCurrency(summary.ganancias_netas || 0)}</span></div></div>
+              <div className="metric-cell metric-hover" onMouseEnter={() => handleMetricMouseEnter('Comisiones Pagadas')} onMouseLeave={handleMetricMouseLeave}>
+                <div className="metric-icon-circle teal" style={{backgroundColor:'#20c997'}}><i className="fas fa-receipt"></i></div>
+                <div className="metric-info"><span className="metric-label">Comisiones Pagadas</span><span className="metric-value">{formatCurrency(summary.total_comisiones_pagadas || 0)}</span></div>
+                {hoverInfo.visible && hoverInfo.label === 'Comisiones Pagadas' && <div className="metric-tooltip">{hoverInfo.desc}</div>}
+              </div>
+              <div className="metric-cell metric-hover" onMouseEnter={() => handleMetricMouseEnter('Ganancias Netas')} onMouseLeave={handleMetricMouseLeave}>
+                <div className="metric-icon-circle dark" style={{backgroundColor:'#343a40'}}><i className="fas fa-coins"></i></div>
+                <div className="metric-info"><span className="metric-label">Ganancias Netas</span><span className="metric-value">{formatCurrency(summary.ganancias_netas || 0)}</span></div>
+                {hoverInfo.visible && hoverInfo.label === 'Ganancias Netas' && <div className="metric-tooltip">{hoverInfo.desc}</div>}
+              </div>
             </>
           ) : (
             summary.mis_ganancias !== undefined && (
-              <div className="metric-cell"><div className="metric-icon-circle dark" style={{backgroundColor:'#343a40'}}><i className="fas fa-coins"></i></div><div className="metric-info"><span className="metric-label">Mis Ganancias Totales</span><span className="metric-value">{formatCurrency(summary.mis_ganancias || 0)}</span></div></div>
+              <div className="metric-cell metric-hover" onMouseEnter={() => handleMetricMouseEnter('Mis Ganancias Totales')} onMouseLeave={handleMetricMouseLeave}>
+                <div className="metric-icon-circle dark" style={{backgroundColor:'#343a40'}}><i className="fas fa-coins"></i></div>
+                <div className="metric-info"><span className="metric-label">Mis Ganancias Totales</span><span className="metric-value">{formatCurrency(summary.mis_ganancias || 0)}</span></div>
+                {hoverInfo.visible && hoverInfo.label === 'Mis Ganancias Totales' && <div className="metric-tooltip">{hoverInfo.desc}</div>}
+              </div>
             )
           )}
-          <div className="metric-cell"><div className="metric-icon-circle orange" style={{backgroundColor:'#fd7e14'}}><i className="fas fa-chart-line"></i></div><div className="metric-info"><span className="metric-label">Intereses Generados</span><span className="metric-value">{formatCurrency(summary.intereses_generados || 0)}</span></div></div>
-          <div className="metric-cell"><div className="metric-icon-circle blue" style={{backgroundColor:'#0d6efd'}}><i className="fas fa-percentage"></i></div><div className="metric-info"><span className="metric-label">Tasa Cobro</span><span className="metric-value">{percentDisplay(summary.tasa_cobro || 0)}</span></div></div>
+          <div className="metric-cell metric-hover" onMouseEnter={() => handleMetricMouseEnter('Intereses Generados')} onMouseLeave={handleMetricMouseLeave}>
+            <div className="metric-icon-circle orange" style={{backgroundColor:'#fd7e14'}}><i className="fas fa-chart-line"></i></div>
+            <div className="metric-info"><span className="metric-label">Intereses Generados</span><span className="metric-value">{formatCurrency(summary.intereses_generados || 0)}</span></div>
+            {hoverInfo.visible && hoverInfo.label === 'Intereses Generados' && <div className="metric-tooltip">{hoverInfo.desc}</div>}
+          </div>
+          <div className="metric-cell metric-hover" onMouseEnter={() => handleMetricMouseEnter('Tasa Cobro')} onMouseLeave={handleMetricMouseLeave}>
+            <div className="metric-icon-circle blue" style={{backgroundColor:'#0d6efd'}}><i className="fas fa-percentage"></i></div>
+            <div className="metric-info"><span className="metric-label">Tasa Cobro</span><span className="metric-value">{percentDisplay(summary.tasa_cobro || 0)}</span></div>
+            {hoverInfo.visible && hoverInfo.label === 'Tasa Cobro' && <div className="metric-tooltip">{hoverInfo.desc}</div>}
+          </div>
         </div>
       </div>
       <div className="section-header mb-3">
