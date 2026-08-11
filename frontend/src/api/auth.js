@@ -18,13 +18,8 @@ export const login = async (username, password) => {
 };
 
 export const register = async (username, password, nombre_completo) => {
-  // Nota: si no existe endpoint de registro público, esto fallará.
-  const response = await api.post(`${AUTH_BASE}/register`, {
-    username,
-    password,
-    nombre_completo
-  });
-  return response.data;
+  // El backend no expone registro público; se debe crear el usuario por admin.
+  throw new Error('El registro público no está habilitado. Contactá al administrador para crear el usuario.');
 };
 
 export const logout = () => {
@@ -51,9 +46,7 @@ export const getCurrentUser = async () => {
 export const updateCurrentUser = async (data) => {
   const token = localStorage.getItem('token');
   if (!token) throw new Error('No autenticado');
-  const response = await axios.put(`${API_URL}/me`, data, {
-    headers: { Authorization: `Bearer ${token}` }
-  });
+  const response = await api.put(`${AUTH_BASE}/me`, data);
   return response.data;
 };
 
