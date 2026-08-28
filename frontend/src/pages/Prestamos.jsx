@@ -34,6 +34,7 @@ export default function Prestamos() {
   const [filtroSaldoPendMax, setFiltroSaldoPendMax] = useState("");
   const [filtroSaldoCuotaMin, setFiltroSaldoCuotaMin] = useState("");
   const [filtroSaldoCuotaMax, setFiltroSaldoCuotaMax] = useState("");
+  const [mostrarMasFiltros, setMostrarMasFiltros] = useState(false);
   // Mapa de vendedores por préstamo
   const [vendedoresMap, setVendedoresMap] = useState({});
   const [empleados, setEmpleados] = useState([]);
@@ -208,18 +209,27 @@ export default function Prestamos() {
         <h1 className="fw-bold text-dark m-0">Gestión de Préstamos</h1>
         <div className="d-flex gap-2">
           <button className="btn btn-success" onClick={() => navigate('/nuevos-prestamos')}>
-            <i className="fas fa-plus me-2"></i>Nuevo Préstamo
+            <span className="me-2">＋</span>Nuevo Préstamo
           </button>
           <button className="btn btn-outline-secondary" onClick={() => navigate('/')}>← Volver al Menú</button>
         </div>
       </div>
 
-      <div className="card mb-4 shadow-sm border-0" style={{ borderLeft: '4px solid #198754' }}>
+      <div className="card mb-4 shadow-sm border-0 filtros-card" style={{ borderLeft: '4px solid #198754' }}>
         <div className="card-body p-4">
-          <div className="d-flex justify-content-between align-items-center mb-3">
-            <h5 className="fw-bold mb-0" style={{ color: '#000' }}>
-              <i className="fas fa-filter me-2"></i>Filtros de Búsqueda
-            </h5>
+          <div className="d-flex justify-content-between align-items-center mb-3 filtros-header">
+            <div className="d-flex align-items-center gap-3">
+              <h5 className="fw-bold mb-0" style={{ color: '#000' }}>
+                <span className="me-2">🔎</span>Filtros de Búsqueda
+              </h5>
+              <button
+                type="button"
+                className="btn btn-sm btn-outline-success filtros-toggle"
+                onClick={() => setMostrarMasFiltros(!mostrarMasFiltros)}
+              >
+                {mostrarMasFiltros ? 'Menos filtros' : 'Más filtros'}
+              </button>
+            </div>
             <button 
               type="button" 
               className="btn btn-sm btn-outline-secondary"
@@ -244,30 +254,27 @@ export default function Prestamos() {
                 setFiltroSaldoCuotaMax("");
               }}
             >
-              <i className="fas fa-times me-1"></i>Limpiar
+              <span className="me-1">✕</span>Limpiar
             </button>
           </div>
           
-          {/* Primera fila de filtros */}
           <div className="row g-3 mb-3">
             <div className="col-md-3">
               <label className="form-label small fw-bold">Nombre del Cliente</label>
               <input 
                 type="text" 
-                className="form-control" 
+                className="form-control filtros-input" 
                 value={filtroNombre} 
                 onChange={e => setFiltroNombre(e.target.value)} 
                 placeholder="Buscar por nombre..."
-                style={{ borderRadius: '8px' }}
               />
             </div>
             <div className="col-md-2">
               <label className="form-label small fw-bold">Estado del Préstamo</label>
               <select 
-                className="form-select" 
+                className="form-select filtros-input" 
                 value={filtroEstado} 
                 onChange={e => setFiltroEstado(e.target.value)}
-                style={{ borderRadius: '8px' }}
               >
                 <option value="">Todos</option>
                 <option value="activo">Activo</option>
@@ -281,195 +288,188 @@ export default function Prestamos() {
               <label className="form-label small fw-bold">Monto Mínimo</label>
               <input 
                 type="number" 
-                className="form-control" 
+                className="form-control filtros-input" 
                 value={filtroMontoMin} 
                 onChange={e => setFiltroMontoMin(e.target.value)} 
                 placeholder="$ Min" 
                 min="0"
-                style={{ borderRadius: '8px' }}
               />
             </div>
             <div className="col-md-2">
               <label className="form-label small fw-bold">Monto Máximo</label>
               <input 
                 type="number" 
-                className="form-control" 
+                className="form-control filtros-input" 
                 value={filtroMontoMax} 
                 onChange={e => setFiltroMontoMax(e.target.value)} 
                 placeholder="$ Max" 
                 min="0"
-                style={{ borderRadius: '8px' }}
               />
             </div>
             <div className="col-md-3">
               <label className="form-label small fw-bold">Fecha de Creación</label>
               <input 
                 type="date" 
-                className="form-control" 
+                className="form-control filtros-input" 
                 value={filtroFechaCreacion} 
                 onChange={e => setFiltroFechaCreacion(e.target.value)}
-                style={{ borderRadius: '8px' }}
               />
             </div>
           </div>
-          
-          {/* Segunda fila de filtros */}
-          <div className="row g-3 mb-3">
-            <div className="col-md-2">
-              <label className="form-label small fw-bold">Tasa Mínima (%)</label>
-              <input 
-                type="number" 
-                className="form-control" 
-                value={filtroTasaMin} 
-                onChange={e => setFiltroTasaMin(e.target.value)} 
-                placeholder="% Min" 
-                min="0" 
-                step="0.1"
-                style={{ borderRadius: '8px' }}
-              />
-            </div>
-            <div className="col-md-2">
-              <label className="form-label small fw-bold">Tasa Máxima (%)</label>
-              <input 
-                type="number" 
-                className="form-control" 
-                value={filtroTasaMax} 
-                onChange={e => setFiltroTasaMax(e.target.value)} 
-                placeholder="% Max" 
-                min="0" 
-                step="0.1"
-                style={{ borderRadius: '8px' }}
-              />
-            </div>
-            <div className="col-md-3">
-              <label className="form-label small fw-bold">Vendedor</label>
-              <select
-                className="form-select"
-                value={filtroVendedor}
-                onChange={(e) => setFiltroVendedor(e.target.value)}
-                style={{ borderRadius: '8px' }}
-              >
-                <option value="">Todos</option>
-                <option value="con">Con vendedor</option>
-                <option value="sin">Sin vendedor</option>
-                {empleados
-                  .filter(emp => (emp.puesto || '').toLowerCase() === 'vendedor')
-                  .map(emp => (
-                    <option key={emp.id} value={String(emp.id)}>{emp.nombre}</option>
-                  ))}
-              </select>
-            </div>
-            <div className="col-md-2">
-              <label className="form-label small fw-bold">Frecuencia</label>
-              <select
-                className="form-select"
-                value={filtroFrecuencia}
-                onChange={(e) => setFiltroFrecuencia(e.target.value)}
-                style={{ borderRadius: '8px' }}
-              >
-                <option value="">Todas</option>
-                <option value="semanal">Semanal</option>
-                <option value="mensual">Mensual</option>
-              </select>
-            </div>
-            <div className="col-md-3">
-              <label className="form-label small fw-bold">Próximos a vencer</label>
-              <select
-                className="form-select"
-                value={filtroProximos}
-                onChange={(e) => setFiltroProximos(e.target.value)}
-                style={{ borderRadius: '8px' }}
-              >
-                <option value="">Todos</option>
-                <option value="7">≤ 7 días</option>
-                <option value="15">≤ 15 días</option>
-                <option value="30">≤ 30 días</option>
-              </select>
-            </div>
-          </div>
 
-          {/* Tercera fila: rangos de fechas */}
-          <div className="row g-3 mb-3">
-            <div className="col-md-3">
-              <label className="form-label small fw-bold">Inicio: Desde</label>
-              <input type="date" className="form-control" value={filtroInicioDesde} onChange={e=>setFiltroInicioDesde(e.target.value)} style={{ borderRadius: '8px' }} />
-            </div>
-            <div className="col-md-3">
-              <label className="form-label small fw-bold">Inicio: Hasta</label>
-              <input type="date" className="form-control" value={filtroInicioHasta} onChange={e=>setFiltroInicioHasta(e.target.value)} style={{ borderRadius: '8px' }} />
-            </div>
-            <div className="col-md-3">
-              <label className="form-label small fw-bold">Vencimiento: Desde</label>
-              <input type="date" className="form-control" value={filtroVencDesde} onChange={e=>setFiltroVencDesde(e.target.value)} style={{ borderRadius: '8px' }} />
-            </div>
-            <div className="col-md-3">
-              <label className="form-label small fw-bold">Vencimiento: Hasta</label>
-              <input type="date" className="form-control" value={filtroVencHasta} onChange={e=>setFiltroVencHasta(e.target.value)} style={{ borderRadius: '8px' }} />
-            </div>
-          </div>
+          {mostrarMasFiltros && (
+            <>
+              <div className="row g-3 mb-3">
+                <div className="col-md-2">
+                  <label className="form-label small fw-bold">Tasa Mínima (%)</label>
+                  <input 
+                    type="number" 
+                    className="form-control filtros-input" 
+                    value={filtroTasaMin} 
+                    onChange={e => setFiltroTasaMin(e.target.value)} 
+                    placeholder="% Min" 
+                    min="0" 
+                    step="0.1"
+                  />
+                </div>
+                <div className="col-md-2">
+                  <label className="form-label small fw-bold">Tasa Máxima (%)</label>
+                  <input 
+                    type="number" 
+                    className="form-control filtros-input" 
+                    value={filtroTasaMax} 
+                    onChange={e => setFiltroTasaMax(e.target.value)} 
+                    placeholder="% Max" 
+                    min="0" 
+                    step="0.1"
+                  />
+                </div>
+                <div className="col-md-3">
+                  <label className="form-label small fw-bold">Vendedor</label>
+                  <select
+                    className="form-select filtros-input"
+                    value={filtroVendedor}
+                    onChange={(e) => setFiltroVendedor(e.target.value)}
+                  >
+                    <option value="">Todos</option>
+                    <option value="con">Con vendedor</option>
+                    <option value="sin">Sin vendedor</option>
+                    {empleados
+                      .filter(emp => (emp.puesto || '').toLowerCase() === 'vendedor')
+                      .map(emp => (
+                        <option key={emp.id} value={String(emp.id)}>{emp.nombre}</option>
+                      ))}
+                  </select>
+                </div>
+                <div className="col-md-2">
+                  <label className="form-label small fw-bold">Frecuencia</label>
+                  <select
+                    className="form-select filtros-input"
+                    value={filtroFrecuencia}
+                    onChange={(e) => setFiltroFrecuencia(e.target.value)}
+                  >
+                    <option value="">Todas</option>
+                    <option value="semanal">Semanal</option>
+                    <option value="mensual">Mensual</option>
+                  </select>
+                </div>
+                <div className="col-md-3">
+                  <label className="form-label small fw-bold">Próximos a vencer</label>
+                  <select
+                    className="form-select filtros-input"
+                    value={filtroProximos}
+                    onChange={(e) => setFiltroProximos(e.target.value)}
+                  >
+                    <option value="">Todos</option>
+                    <option value="7">≤ 7 días</option>
+                    <option value="15">≤ 15 días</option>
+                    <option value="30">≤ 30 días</option>
+                  </select>
+                </div>
+              </div>
 
-          {/* Atajos de tiempo para inicio */}
-          <div className="mb-3">
-            <div className="btn-group btn-group-sm" role="group" aria-label="Atajos de tiempo">
-              <button type="button" className="btn btn-outline-secondary time-shortcut-btn" onClick={() => {
-                const hoy = new Date();
-                const iso = hoy.toISOString().split('T')[0];
-                setFiltroInicioDesde(iso);
-                setFiltroInicioHasta(iso);
-              }}>Hoy</button>
-              <button type="button" className="btn btn-outline-secondary time-shortcut-btn" onClick={() => {
-                const hoy = new Date();
-                const past = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() - 7);
-                setFiltroInicioDesde(past.toISOString().split('T')[0]);
-                setFiltroInicioHasta(hoy.toISOString().split('T')[0]);
-              }}>Últimos 7 días</button>
-              <button type="button" className="btn btn-outline-secondary time-shortcut-btn" onClick={() => {
-                const hoy = new Date();
-                const start = new Date(hoy.getFullYear(), hoy.getMonth(), 1);
-                const end = new Date(hoy.getFullYear(), hoy.getMonth() + 1, 0);
-                setFiltroInicioDesde(start.toISOString().split('T')[0]);
-                setFiltroInicioHasta(end.toISOString().split('T')[0]);
-              }}>Este mes</button>
-            </div>
-          </div>
+              <div className="row g-3 mb-3">
+                <div className="col-md-3">
+                  <label className="form-label small fw-bold">Inicio: Desde</label>
+                  <input type="date" className="form-control filtros-input" value={filtroInicioDesde} onChange={e=>setFiltroInicioDesde(e.target.value)} />
+                </div>
+                <div className="col-md-3">
+                  <label className="form-label small fw-bold">Inicio: Hasta</label>
+                  <input type="date" className="form-control filtros-input" value={filtroInicioHasta} onChange={e=>setFiltroInicioHasta(e.target.value)} />
+                </div>
+                <div className="col-md-3">
+                  <label className="form-label small fw-bold">Vencimiento: Desde</label>
+                  <input type="date" className="form-control filtros-input" value={filtroVencDesde} onChange={e=>setFiltroVencDesde(e.target.value)} />
+                </div>
+                <div className="col-md-3">
+                  <label className="form-label small fw-bold">Vencimiento: Hasta</label>
+                  <input type="date" className="form-control filtros-input" value={filtroVencHasta} onChange={e=>setFiltroVencHasta(e.target.value)} />
+                </div>
+              </div>
 
-          {/* Cuarta fila: saldos */}
-          <div className="row g-3">
-            <div className="col-md-3">
-              <label className="form-label small fw-bold">Saldo pendiente mín</label>
-              <input type="number" className="form-control" value={filtroSaldoPendMin} onChange={e=>setFiltroSaldoPendMin(e.target.value)} min="0" style={{ borderRadius: '8px' }} />
-            </div>
-            <div className="col-md-3">
-              <label className="form-label small fw-bold">Saldo pendiente máx</label>
-              <input type="number" className="form-control" value={filtroSaldoPendMax} onChange={e=>setFiltroSaldoPendMax(e.target.value)} min="0" style={{ borderRadius: '8px' }} />
-            </div>
-            <div className="col-md-3">
-              <label className="form-label small fw-bold">Saldo de cuota mín</label>
-              <input type="number" className="form-control" value={filtroSaldoCuotaMin} onChange={e=>setFiltroSaldoCuotaMin(e.target.value)} style={{ borderRadius: '8px' }} />
-            </div>
-            <div className="col-md-3">
-              <label className="form-label small fw-bold">Saldo de cuota máx</label>
-              <input type="number" className="form-control" value={filtroSaldoCuotaMax} onChange={e=>setFiltroSaldoCuotaMax(e.target.value)} style={{ borderRadius: '8px' }} />
-            </div>
-          </div>
+              <div className="mb-3">
+                <div className="btn-group btn-group-sm" role="group" aria-label="Atajos de tiempo">
+                  <button type="button" className="btn btn-outline-secondary time-shortcut-btn" onClick={() => {
+                    const hoy = new Date();
+                    const iso = hoy.toISOString().split('T')[0];
+                    setFiltroInicioDesde(iso);
+                    setFiltroInicioHasta(iso);
+                  }}>Hoy</button>
+                  <button type="button" className="btn btn-outline-secondary time-shortcut-btn" onClick={() => {
+                    const hoy = new Date();
+                    const past = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() - 7);
+                    setFiltroInicioDesde(past.toISOString().split('T')[0]);
+                    setFiltroInicioHasta(hoy.toISOString().split('T')[0]);
+                  }}>Últimos 7 días</button>
+                  <button type="button" className="btn btn-outline-secondary time-shortcut-btn" onClick={() => {
+                    const hoy = new Date();
+                    const start = new Date(hoy.getFullYear(), hoy.getMonth(), 1);
+                    const end = new Date(hoy.getFullYear(), hoy.getMonth() + 1, 0);
+                    setFiltroInicioDesde(start.toISOString().split('T')[0]);
+                    setFiltroInicioHasta(end.toISOString().split('T')[0]);
+                  }}>Este mes</button>
+                </div>
+              </div>
+
+              <div className="row g-3">
+                <div className="col-md-3">
+                  <label className="form-label small fw-bold">Saldo pendiente mín</label>
+                  <input type="number" className="form-control filtros-input" value={filtroSaldoPendMin} onChange={e=>setFiltroSaldoPendMin(e.target.value)} min="0" />
+                </div>
+                <div className="col-md-3">
+                  <label className="form-label small fw-bold">Saldo pendiente máx</label>
+                  <input type="number" className="form-control filtros-input" value={filtroSaldoPendMax} onChange={e=>setFiltroSaldoPendMax(e.target.value)} min="0" />
+                </div>
+                <div className="col-md-3">
+                  <label className="form-label small fw-bold">Saldo de cuota mín</label>
+                  <input type="number" className="form-control filtros-input" value={filtroSaldoCuotaMin} onChange={e=>setFiltroSaldoCuotaMin(e.target.value)} />
+                </div>
+                <div className="col-md-3">
+                  <label className="form-label small fw-bold">Saldo de cuota máx</label>
+                  <input type="number" className="form-control filtros-input" value={filtroSaldoCuotaMax} onChange={e=>setFiltroSaldoCuotaMax(e.target.value)} />
+                </div>
+              </div>
+            </>
+          )}
+
           <div className="row g-3 mt-3">
             <div className="col-12">
               <div className="alert alert-light mb-0 py-2 w-100" style={{ borderRadius: '8px' }}>
                 <small className="text-muted">
-                  <i className="fas fa-info-circle me-1"></i>
+                  <span className="me-1">ℹ️</span>
                   Mostrando <strong>{prestamosFiltrados.length}</strong> de <strong>{prestamos.length}</strong> préstamos
                 </small>
               </div>
             </div>
           </div>
-          </div>
         </div>
+      </div>
       
 
       {prestamosFiltrados.length === 0 ? (
         <div className="text-center py-5">
           <div className="mb-3">
-            <i className="fas fa-hand-holding-usd text-muted" style={{ fontSize: '4rem' }}></i>
+            <span style={{ fontSize: '4rem' }}>💰</span>
           </div>
           <h4 className="text-muted">No hay préstamos registrados</h4>
           <p className="text-muted">Comienza agregando tu primer préstamo</p>

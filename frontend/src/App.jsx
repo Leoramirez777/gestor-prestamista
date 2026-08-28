@@ -250,7 +250,7 @@ function App({ onLogout }) {
           onClick={handleLogout}
           style={{ borderRadius: '10px' }}
         >
-          <i className="fas fa-sign-out-alt me-2"></i>
+          <span className="me-2" style={{ fontSize: '1.1rem' }}>⎋</span>
           Cerrar Sesión
         </button>
       </div>
@@ -432,7 +432,7 @@ function App({ onLogout }) {
           <div className="card border-0 shadow-sm h-100 bg-white">
             <div className="card-header bg-gradient border-0" style={{ background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)' }}>
               <h5 className="mb-0 fw-bold text-dark">
-                <i className="fas fa-chart-line me-2"></i>
+                <span className="me-2" style={{ fontSize: '1.1rem' }}>📊</span>
                 Actividad Reciente
               </h5>
             </div>
@@ -440,7 +440,7 @@ function App({ onLogout }) {
               {recentActivity.length === 0 ? (
                 <div className="text-center text-muted py-4">
                   <div className="mb-3">
-                    <i className="fas fa-info-circle fa-3x text-muted opacity-50"></i>
+                    <span style={{ fontSize: '2.5rem', opacity: 0.5 }}>ℹ️</span>
                   </div>
                   <h6 className="text-muted">No hay actividad reciente</h6>
                   <p className="small text-muted">Los movimientos aparecerán aquí</p>
@@ -457,7 +457,7 @@ function App({ onLogout }) {
                       <div className="flex-grow-1">
                         <p className="mb-1 small fw-bold text-dark">{activity.descripcion}</p>
                         <small className="text-muted">
-                          <i className="fas fa-calendar-alt me-1"></i>
+                          <span className="me-1">📅</span>
                           {formatDate(activity.fecha)}
                         </small>
                       </div>
@@ -476,7 +476,7 @@ function App({ onLogout }) {
           <div className="col-12">
             <div className="alert alert-warning border-0 shadow-sm d-flex align-items-center" style={{ borderRadius: '15px' }}>
               <div className="flex-shrink-0 me-3">
-                <i className="fas fa-exclamation-triangle fa-2x text-warning"></i>
+                <span style={{ fontSize: '2rem' }}>⚠️</span>
               </div>
               <div className="flex-grow-1">
                 <h6 className="alert-heading mb-1 fw-bold text-dark">
@@ -492,7 +492,7 @@ function App({ onLogout }) {
                   onClick={() => navegarA('/prestamos')}
                   style={{ borderRadius: '10px' }}
                 >
-                  <i className="fas fa-eye me-2"></i>
+                  <span className="me-2">👁️</span>
                   Ver Préstamos
                 </button>
               </div>
