@@ -374,7 +374,7 @@ function App({ onLogout }) {
                         onClick={() => navegarA('/empleados')}
                         style={{ borderRadius: '10px' }}
                       >
-                        <i className="fas fa-user-plus me-2"></i>
+                        <span className="me-2" style={{ fontSize: '1.1rem' }}>＋</span>
                         Nuevo Empleado
                       </button>
                     </div>
@@ -390,7 +390,7 @@ function App({ onLogout }) {
                 <div className="card-body p-4">
                   <div className="d-flex justify-content-between align-items-start mb-3">
                     <div className="bg-secondary bg-opacity-10 p-3 rounded-3">
-                      <i className="fas fa-cog text-secondary fa-2x"></i>
+                      <span style={{ fontSize: '1.6rem' }}>⚙️</span>
                     </div>
                     <div className="text-end">
                       <h3 className="text-secondary fw-bold mb-0">&nbsp;</h3>
@@ -409,7 +409,7 @@ function App({ onLogout }) {
                       onClick={() => navegarA('/ajustes')}
                       style={{ borderRadius: '10px' }}
                     >
-                      <i className="fas fa-cog me-2"></i>
+                      <span className="me-2" style={{ fontSize: '1.1rem' }}>⚙️</span>
                       Ver Ajustes
                     </button>
                     <button
@@ -417,7 +417,7 @@ function App({ onLogout }) {
                       onClick={() => navegarA('/ajustes')}
                       style={{ borderRadius: '10px' }}
                     >
-                      <i className="fas fa-sliders-h me-2"></i>
+                      <span className="me-2" style={{ fontSize: '1.1rem' }}>🔧</span>
                       Configurar
                     </button>
                   </div>
