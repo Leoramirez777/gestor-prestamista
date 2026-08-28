@@ -160,44 +160,44 @@ function Resumen() {
       <div className="metrics-grid mb-4">
         <div className="metric-row">
           <div className="metric-cell metric-hover" onMouseEnter={() => handleMetricMouseEnter('Prestado')} onMouseLeave={handleMetricMouseLeave}>
-            <div className="metric-icon-circle yellow"><i className="fas fa-file-contract"></i></div>
+            <div className="metric-icon-circle yellow"><span style={{ fontSize: '1.5rem' }}>💰</span></div>
             <div className="metric-info"><span className="metric-label">Prestado</span><span className="metric-value">{formatCurrency(summary.monto_total_prestado || 0)}</span></div>
             {hoverInfo.visible && hoverInfo.label === 'Prestado' && <div className="metric-tooltip">{hoverInfo.desc}</div>}
           </div>
           <div className="metric-cell metric-hover" onMouseEnter={() => handleMetricMouseEnter('Prestado Con Intereses')} onMouseLeave={handleMetricMouseLeave}>
-            <div className="metric-icon-circle green"><i className="fas fa-check-circle"></i></div>
+            <div className="metric-icon-circle green"><span style={{ fontSize: '1.5rem' }}>✅</span></div>
             <div className="metric-info"><span className="metric-label">Prestado Con Intereses</span><span className="metric-value">{formatCurrency(summary.monto_total_esperado || 0)}</span></div>
             {hoverInfo.visible && hoverInfo.label === 'Prestado Con Intereses' && <div className="metric-tooltip">{hoverInfo.desc}</div>}
           </div>
           <div className="metric-cell metric-hover" onMouseEnter={() => handleMetricMouseEnter('Por Cobrar')} onMouseLeave={handleMetricMouseLeave}>
-            <div className="metric-icon-circle blue"><i className="fas fa-hand-holding-usd"></i></div>
+            <div className="metric-icon-circle blue"><span style={{ fontSize: '1.5rem' }}>💵</span></div>
             <div className="metric-info"><span className="metric-label">Por Cobrar</span><span className="metric-value">{formatCurrency(summary.saldo_pendiente_total || 0)}</span></div>
             {hoverInfo.visible && hoverInfo.label === 'Por Cobrar' && <div className="metric-tooltip">{hoverInfo.desc}</div>}
           </div>
           <div className="metric-cell metric-hover" onMouseEnter={() => handleMetricMouseEnter('Cobrado')} onMouseLeave={handleMetricMouseLeave}>
-            <div className="metric-icon-circle purple"><i className="fas fa-cash-register"></i></div>
+            <div className="metric-icon-circle purple"><span style={{ fontSize: '1.5rem' }}>🧾</span></div>
             <div className="metric-info"><span className="metric-label">Cobrado</span><span className="metric-value">{formatCurrency(summary.monto_total_recaudado || 0)}</span></div>
             {hoverInfo.visible && hoverInfo.label === 'Cobrado' && <div className="metric-tooltip">{hoverInfo.desc}</div>}
           </div>
         </div>
         <div className="metric-row mt-3">
           <div className="metric-cell metric-hover" onMouseEnter={() => handleMetricMouseEnter('Clientes Activos')} onMouseLeave={handleMetricMouseLeave}>
-            <div className="metric-icon-circle red"><i className="fas fa-users"></i></div>
+            <div className="metric-icon-circle red"><span style={{ fontSize: '1.5rem' }}>👥</span></div>
             <div className="metric-info"><span className="metric-label">Clientes Activos</span><span className="metric-value">{summary.prestamos_activos || 0}</span></div>
             {hoverInfo.visible && hoverInfo.label === 'Clientes Activos' && <div className="metric-tooltip">{hoverInfo.desc}</div>}
           </div>
           <div className="metric-cell metric-hover" onMouseEnter={() => handleMetricMouseEnter('Tasa de Activación')} onMouseLeave={handleMetricMouseLeave}>
-            <div className="metric-icon-circle orange"><i className="fas fa-percentage"></i></div>
+            <div className="metric-icon-circle orange"><span style={{ fontSize: '1.5rem' }}>%</span></div>
             <div className="metric-info"><span className="metric-label">Tasa de Activación</span><span className="metric-value">{percentDisplay(summary.activation_rate || 0)}</span></div>
             {hoverInfo.visible && hoverInfo.label === 'Tasa de Activación' && <div className="metric-tooltip">{hoverInfo.desc}</div>}
           </div>
           <div className="metric-cell metric-hover" onMouseEnter={() => handleMetricMouseEnter('Préstamos Vencidos')} onMouseLeave={handleMetricMouseLeave}>
-            <div className="metric-icon-circle gray"><i className="fas fa-exclamation-triangle"></i></div>
+            <div className="metric-icon-circle gray"><span style={{ fontSize: '1.5rem' }}>⚠️</span></div>
             <div className="metric-info"><span className="metric-label">Préstamos Vencidos</span><span className="metric-value">{summary.prestamos_vencidos || 0}</span></div>
             {hoverInfo.visible && hoverInfo.label === 'Préstamos Vencidos' && <div className="metric-tooltip">{hoverInfo.desc}</div>}
           </div>
           <div className="metric-cell metric-hover" onMouseEnter={() => handleMetricMouseEnter('Préstamo Promedio')} onMouseLeave={handleMetricMouseLeave}>
-            <div className="metric-icon-circle blue"><i className="fas fa-calculator"></i></div>
+            <div className="metric-icon-circle blue"><span style={{ fontSize: '1.5rem' }}>🧮</span></div>
             <div className="metric-info"><span className="metric-label">Préstamo Promedio</span><span className="metric-value">{formatCurrency(summary.average_loan_size || 0)}</span></div>
             {hoverInfo.visible && hoverInfo.label === 'Préstamo Promedio' && <div className="metric-tooltip">{hoverInfo.desc}</div>}
           </div>
@@ -206,12 +206,12 @@ function Resumen() {
           {localStorage.getItem('role') === 'admin' ? (
             <>
               <div className="metric-cell metric-hover" onMouseEnter={() => handleMetricMouseEnter('Comisiones Pagadas')} onMouseLeave={handleMetricMouseLeave}>
-                <div className="metric-icon-circle teal" style={{backgroundColor:'#20c997'}}><i className="fas fa-receipt"></i></div>
+                <div className="metric-icon-circle teal" style={{backgroundColor:'#20c997'}}><span style={{ fontSize: '1.5rem' }}>🧾</span></div>
                 <div className="metric-info"><span className="metric-label">Comisiones Pagadas</span><span className="metric-value">{formatCurrency(summary.total_comisiones_pagadas || 0)}</span></div>
                 {hoverInfo.visible && hoverInfo.label === 'Comisiones Pagadas' && <div className="metric-tooltip">{hoverInfo.desc}</div>}
               </div>
               <div className="metric-cell metric-hover" onMouseEnter={() => handleMetricMouseEnter('Ganancias Netas')} onMouseLeave={handleMetricMouseLeave}>
-                <div className="metric-icon-circle dark" style={{backgroundColor:'#343a40'}}><i className="fas fa-coins"></i></div>
+                <div className="metric-icon-circle dark" style={{backgroundColor:'#343a40'}}><span style={{ fontSize: '1.5rem' }}>💰</span></div>
                 <div className="metric-info"><span className="metric-label">Ganancias Netas</span><span className="metric-value">{formatCurrency(summary.ganancias_netas || 0)}</span></div>
                 {hoverInfo.visible && hoverInfo.label === 'Ganancias Netas' && <div className="metric-tooltip">{hoverInfo.desc}</div>}
               </div>
@@ -219,19 +219,19 @@ function Resumen() {
           ) : (
             summary.mis_ganancias !== undefined && (
               <div className="metric-cell metric-hover" onMouseEnter={() => handleMetricMouseEnter('Mis Ganancias Totales')} onMouseLeave={handleMetricMouseLeave}>
-                <div className="metric-icon-circle dark" style={{backgroundColor:'#343a40'}}><i className="fas fa-coins"></i></div>
+                <div className="metric-icon-circle dark" style={{backgroundColor:'#343a40'}}><span style={{ fontSize: '1.5rem' }}>💵</span></div>
                 <div className="metric-info"><span className="metric-label">Mis Ganancias Totales</span><span className="metric-value">{formatCurrency(summary.mis_ganancias || 0)}</span></div>
                 {hoverInfo.visible && hoverInfo.label === 'Mis Ganancias Totales' && <div className="metric-tooltip">{hoverInfo.desc}</div>}
               </div>
             )
           )}
           <div className="metric-cell metric-hover" onMouseEnter={() => handleMetricMouseEnter('Intereses Generados')} onMouseLeave={handleMetricMouseLeave}>
-            <div className="metric-icon-circle orange" style={{backgroundColor:'#fd7e14'}}><i className="fas fa-chart-line"></i></div>
+            <div className="metric-icon-circle orange" style={{backgroundColor:'#fd7e14'}}><span style={{ fontSize: '1.5rem' }}>📈</span></div>
             <div className="metric-info"><span className="metric-label">Intereses Generados</span><span className="metric-value">{formatCurrency(summary.intereses_generados || 0)}</span></div>
             {hoverInfo.visible && hoverInfo.label === 'Intereses Generados' && <div className="metric-tooltip">{hoverInfo.desc}</div>}
           </div>
           <div className="metric-cell metric-hover" onMouseEnter={() => handleMetricMouseEnter('Tasa Cobro')} onMouseLeave={handleMetricMouseLeave}>
-            <div className="metric-icon-circle blue" style={{backgroundColor:'#0d6efd'}}><i className="fas fa-percentage"></i></div>
+            <div className="metric-icon-circle blue" style={{backgroundColor:'#0d6efd'}}><span style={{ fontSize: '1.5rem' }}>%</span></div>
             <div className="metric-info"><span className="metric-label">Tasa Cobro</span><span className="metric-value">{percentDisplay(summary.tasa_cobro || 0)}</span></div>
             {hoverInfo.visible && hoverInfo.label === 'Tasa Cobro' && <div className="metric-tooltip">{hoverInfo.desc}</div>}
           </div>
@@ -254,17 +254,17 @@ function Resumen() {
       </div>
       <div className="metrics-grid mb-4">
         <div className="metric-row">
-          <div className="metric-cell"><div className="metric-icon-circle yellow"><i className="fas fa-file-invoice-dollar"></i></div><div className="metric-info"><span className="metric-label">Prestado</span><span className="metric-value">{formatCurrency(periodData.prestado || 0)}</span></div></div>
-          <div className="metric-cell"><div className="metric-icon-circle green"><i className="fas fa-layer-group"></i></div><div className="metric-info"><span className="metric-label">Prestado Con Intereses</span><span className="metric-value">{formatCurrency(periodData.prestado_con_intereses || 0)}</span></div></div>
-          <div className="metric-cell"><div className="metric-icon-circle purple"><i className="fas fa-cash-register"></i></div><div className="metric-info"><span className="metric-label">Cobrado</span><span className="metric-value">{formatCurrency(periodData.cobrado || 0)}</span></div></div>
+          <div className="metric-cell"><div className="metric-icon-circle yellow"><span style={{ fontSize: '1.3rem' }}>💰</span></div><div className="metric-info"><span className="metric-label">Prestado</span><span className="metric-value">{formatCurrency(periodData.prestado || 0)}</span></div></div>
+          <div className="metric-cell"><div className="metric-icon-circle green"><span style={{ fontSize: '1.3rem' }}>✅</span></div><div className="metric-info"><span className="metric-label">Prestado Con Intereses</span><span className="metric-value">{formatCurrency(periodData.prestado_con_intereses || 0)}</span></div></div>
+          <div className="metric-cell"><div className="metric-icon-circle purple"><span style={{ fontSize: '1.3rem' }}>🧾</span></div><div className="metric-info"><span className="metric-label">Cobrado</span><span className="metric-value">{formatCurrency(periodData.cobrado || 0)}</span></div></div>
           {localStorage.getItem('role') === 'admin' && (
-            <div className="metric-cell"><div className="metric-icon-circle teal" style={{backgroundColor:'#20c997'}}><i className="fas fa-receipt"></i></div><div className="metric-info"><span className="metric-label">Comisiones Pagadas</span><span className="metric-value">{formatCurrency(periodData.comisiones_pagadas || 0)}</span></div></div>
+            <div className="metric-cell"><div className="metric-icon-circle teal" style={{backgroundColor:'#20c997'}}><span style={{ fontSize: '1.3rem' }}>🧾</span></div><div className="metric-info"><span className="metric-label">Comisiones Pagadas</span><span className="metric-value">{formatCurrency(periodData.comisiones_pagadas || 0)}</span></div></div>
           )}
         </div>
         <div className="metric-row mt-3">
-          <div className="metric-cell"><div className="metric-icon-circle orange"><i className="fas fa-chart-line"></i></div><div className="metric-info"><span className="metric-label">Intereses Generados</span><span className="metric-value">{formatCurrency(periodData.intereses_generados || ((periodData.prestado_con_intereses || 0) - (periodData.prestado || 0)))}</span></div></div>
-          <div className="metric-cell"><div className="metric-icon-circle blue"><i className="fas fa-percentage"></i></div><div className="metric-info"><span className="metric-label">Tasa Cobro</span><span className="metric-value">{periodData.prestado_con_intereses > 0 ? ((periodData.cobrado || 0) / periodData.prestado_con_intereses * 100).toFixed(1) + '%' : '0%'}</span></div></div>
-          <div className="metric-cell"><div className="metric-icon-circle red"><i className="fas fa-balance-scale"></i></div><div className="metric-info"><span className="metric-label">Ganancias del Período</span><span className="metric-value">{formatCurrency((periodData.ganancias_netas !== undefined ? periodData.ganancias_netas : (periodData.cobrado || 0) - (periodData.comisiones_pagadas || 0)))}</span></div></div>
+          <div className="metric-cell"><div className="metric-icon-circle orange"><span style={{ fontSize: '1.3rem' }}>📈</span></div><div className="metric-info"><span className="metric-label">Intereses Generados</span><span className="metric-value">{formatCurrency(periodData.intereses_generados || ((periodData.prestado_con_intereses || 0) - (periodData.prestado || 0)))}</span></div></div>
+          <div className="metric-cell"><div className="metric-icon-circle blue"><span style={{ fontSize: '1.3rem' }}>%</span></div><div className="metric-info"><span className="metric-label">Tasa Cobro</span><span className="metric-value">{periodData.prestado_con_intereses > 0 ? ((periodData.cobrado || 0) / periodData.prestado_con_intereses * 100).toFixed(1) + '%' : '0%'}</span></div></div>
+          <div className="metric-cell"><div className="metric-icon-circle red"><span style={{ fontSize: '1.3rem' }}>📉</span></div><div className="metric-info"><span className="metric-label">Ganancias del Período</span><span className="metric-value">{formatCurrency((periodData.ganancias_netas !== undefined ? periodData.ganancias_netas : (periodData.cobrado || 0) - (periodData.comisiones_pagadas || 0)))}</span></div></div>
         </div>
       </div>
       <div className="section-header mb-3">
@@ -286,11 +286,11 @@ function Resumen() {
       </div>
       <div className="metrics-grid mb-4">
         <div className="metric-row">
-          <div className="metric-cell"><div className="metric-icon-circle orange"><i className="fas fa-dollar-sign"></i></div><div className="metric-info"><span className="metric-label">Monto Esperado</span><span className="metric-value">{formatCurrency(expectativas.monto_esperado || 0)}</span></div></div>
-          <div className="metric-cell"><div className="metric-icon-circle blue"><i className="fas fa-list-ol"></i></div><div className="metric-info"><span className="metric-label">Cantidad de Cuotas</span><span className="metric-value">{expectativas.cantidad_cuotas || 0}</span></div></div>
-          <div className="metric-cell"><div className="metric-icon-circle green"><i className="fas fa-calculator"></i></div><div className="metric-info"><span className="metric-label">Promedio por Cuota</span><span className="metric-value">{expectativas.cantidad_cuotas > 0 ? formatCurrency((expectativas.monto_esperado || 0) / expectativas.cantidad_cuotas) : formatCurrency(0)}</span></div></div>
+          <div className="metric-cell"><div className="metric-icon-circle orange"><span style={{ fontSize: '1.3rem' }}>💵</span></div><div className="metric-info"><span className="metric-label">Monto Esperado</span><span className="metric-value">{formatCurrency(expectativas.monto_esperado || 0)}</span></div></div>
+          <div className="metric-cell"><div className="metric-icon-circle blue"><span style={{ fontSize: '1.3rem' }}>📋</span></div><div className="metric-info"><span className="metric-label">Cantidad de Cuotas</span><span className="metric-value">{expectativas.cantidad_cuotas || 0}</span></div></div>
+          <div className="metric-cell"><div className="metric-icon-circle green"><span style={{ fontSize: '1.3rem' }}>🧮</span></div><div className="metric-info"><span className="metric-label">Promedio por Cuota</span><span className="metric-value">{expectativas.cantidad_cuotas > 0 ? formatCurrency((expectativas.monto_esperado || 0) / expectativas.cantidad_cuotas) : formatCurrency(0)}</span></div></div>
           {localStorage.getItem('role') !== 'admin' && expectativas.ganancias_esperadas !== undefined && (
-            <div className="metric-cell"><div className="metric-icon-circle dark" style={{backgroundColor:'#343a40'}}><i className="fas fa-coins"></i></div><div className="metric-info"><span className="metric-label">Ganancias Esperadas</span><span className="metric-value">{formatCurrency(expectativas.ganancias_esperadas || 0)}</span></div></div>
+            <div className="metric-cell"><div className="metric-icon-circle dark" style={{backgroundColor:'#343a40'}}><span style={{ fontSize: '1.3rem' }}>💰</span></div><div className="metric-info"><span className="metric-label">Ganancias Esperadas</span><span className="metric-value">{formatCurrency(expectativas.ganancias_esperadas || 0)}</span></div></div>
           )}
         </div>
       </div>
@@ -472,18 +472,18 @@ function Resumen() {
             <div className="dashboard-header">
               <div className="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3">
                 <div>
-                  <h1 className="resumen-title mb-2"><i className="fas fa-chart-pie me-3"></i>Dashboard Financiero</h1>
+                  <h1 className="resumen-title mb-2"><span className="me-3">📊</span>Dashboard Financiero</h1>
                   <p className="text-muted mb-0">Vista completa del negocio</p>
                 </div>
                 <div className="d-flex gap-2">
-                  <button className="btn btn-success" onClick={loadDashboardData} disabled={loading}>
-                    <i className="fas fa-sync-alt me-2"></i>{loading ? 'Cargando...' : 'Actualizar'}
+                  <button type="button" className="btn btn-success" onClick={loadDashboardData} disabled={loading}>
+                    <span className="me-2">🔄</span>{loading ? 'Cargando...' : 'Actualizar'}
                   </button>
-                  <button className="btn btn-info" onClick={() => setShowInfo(true)}>
-                    <i className="fas fa-info-circle me-2"></i>Información
+                  <button type="button" className="btn btn-info" onClick={() => setShowInfo(true)}>
+                    <span className="me-2">ℹ️</span>Información
                   </button>
-                  <button className="btn btn-outline-secondary" onClick={() => navigate('/')}>
-                    <i className="fas fa-home me-2"></i>Inicio
+                  <button type="button" className="btn btn-outline-secondary" onClick={() => navigate('/')}>
+                    <span className="me-2">🏠</span>Inicio
                   </button>
                 </div>
               </div>
@@ -516,10 +516,10 @@ function Resumen() {
           </div>
         )}
         <ul className="nav nav-tabs mb-4">
-          <li className="nav-item"><button className={`nav-link ${activeTab==='resumen'?'active':''}`} onClick={()=>setActiveTab('resumen')}><i className="fas fa-chart-bar me-2"></i>Resumen</button></li>
-          <li className="nav-item"><button className={`nav-link ${activeTab==='rentabilidad'?'active':''}`} onClick={()=>setActiveTab('rentabilidad')}><i className="fas fa-chart-line me-2"></i>Rentabilidad</button></li>
-          <li className="nav-item"><button className={`nav-link ${activeTab==='clientes'?'active':''}`} onClick={()=>setActiveTab('clientes')}><i className="fas fa-users me-2"></i>Top Clientes</button></li>
-          <li className="nav-item"><button className={`nav-link ${activeTab==='tendencias'?'active':''}`} onClick={()=>setActiveTab('tendencias')}><i className="fas fa-chart-area me-2"></i>Tendencias</button></li>
+          <li className="nav-item"><button type="button" className={`nav-link ${activeTab==='resumen'?'active':''}`} onClick={()=>setActiveTab('resumen')}><span className="me-2">📊</span>Resumen</button></li>
+          <li className="nav-item"><button type="button" className={`nav-link ${activeTab==='rentabilidad'?'active':''}`} onClick={()=>setActiveTab('rentabilidad')}><span className="me-2">📈</span>Rentabilidad</button></li>
+          <li className="nav-item"><button type="button" className={`nav-link ${activeTab==='clientes'?'active':''}`} onClick={()=>setActiveTab('clientes')}><span className="me-2">👥</span>Top Clientes</button></li>
+          <li className="nav-item"><button type="button" className={`nav-link ${activeTab==='tendencias'?'active':''}`} onClick={()=>setActiveTab('tendencias')}><span className="me-2">📉</span>Tendencias</button></li>
         </ul>
         {renderTabContent()}
       </div>
