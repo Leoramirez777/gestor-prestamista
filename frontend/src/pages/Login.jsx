@@ -1,18 +1,25 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { login, register } from '../api/auth';
+import { login, register, requestPasswordReset, resetPassword } from '../api/auth';
 import '../styles/Login.css';
 
 function Login({ onLogin }) {
   const [isLoginMode, setIsLoginMode] = useState(true);
+  const [isRecoveryMode, setIsRecoveryMode] = useState(false);
+  const [resetToken, setResetToken] = useState(
+    () => new URLSearchParams(window.location.search).get('reset_token')
+  );
   const [formData, setFormData] = useState({
     username: '',
     password: '',
     nombre_completo: ''
   });
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [error, setError] = useState('');
+  const [success, setSuccess] = useState('');
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  const isResetMode = Boolean(resetToken);
 
   const handleChange = (e) => {
     setFormData({
@@ -20,6 +27,7 @@ function Login({ onLogin }) {
       [e.target.name]: e.target.value
     });
     setError('');
+    setSuccess('');
   };
 
   const handleSubmit = async (e) => {
@@ -28,7 +36,21 @@ function Login({ onLogin }) {
     setLoading(true);
 
     try {
-      if (isLoginMode) {
+      if (isResetMode) {
+        if (formData.password !== confirmPassword) {
+          setError('Las contraseñas no coinciden');
+          return;
+        }
+        await resetPassword(resetToken, formData.password);
+        setResetToken(null);
+        setConfirmPassword('');
+        setFormData({ username: '', password: '', nombre_completo: '' });
+        navigate('/login', { replace: true });
+        setSuccess('Contraseña restablecida. Ya puedes iniciar sesión.');
+      } else if (isRecoveryMode) {
+        await requestPasswordReset(formData.username);
+        setSuccess('Si el correo está registrado, recibirás un enlace para restablecer la contraseña.');
+      } else if (isLoginMode) {
         await login(formData.username, formData.password);
         onLogin();
         navigate('/');
@@ -59,9 +81,15 @@ function Login({ onLogin }) {
           <div className="login-icon">
             <span className="login-icon-emoji">💼</span>
           </div>
-          <h1 className="login-title">Gestor Prestamista</h1>
+          <h1 className="login-title">T-Presto</h1>
           <p className="login-subtitle">
-            {isLoginMode ? 'Inicia sesión para continuar' : 'Crea tu cuenta'}
+            {isResetMode
+              ? 'Elige una nueva contraseña'
+              : isRecoveryMode
+                ? 'Recupera el acceso a tu cuenta'
+                : isLoginMode
+                  ? 'Inicia sesión para continuar'
+                  : 'Crea tu cuenta'}
           </p>
         </div>
 
@@ -73,25 +101,33 @@ function Login({ onLogin }) {
             </div>
           )}
 
-          <div className="form-group">
-            <label htmlFor="username">
-              <span className="emoji-icon me-2">👤</span>
-              Usuario
-            </label>
-            <input
-              type="text"
-              className="form-control"
-              id="username"
-              name="username"
-              value={formData.username}
-              onChange={handleChange}
-              required
-              placeholder="Ingresa tu usuario"
-              autoComplete="username"
-            />
-          </div>
+          {success && (
+            <div className="alert alert-success" role="status">
+              {success}
+            </div>
+          )}
 
-          {!isLoginMode && (
+          {!isResetMode && (
+            <div className="form-group">
+              <label htmlFor="username">
+                <span className="emoji-icon me-2">👤</span>
+                {isRecoveryMode ? 'Correo electrónico' : 'Usuario o correo Gmail'}
+              </label>
+              <input
+                type={isRecoveryMode ? 'email' : 'text'}
+                className="form-control"
+                id="username"
+                name="username"
+                value={formData.username}
+                onChange={handleChange}
+                required
+                placeholder={isRecoveryMode ? 'Ingresa tu correo registrado' : 'Ingresa tu usuario o correo Gmail'}
+                autoComplete={isRecoveryMode ? 'email' : 'username'}
+              />
+            </div>
+          )}
+
+          {!isLoginMode && !isRecoveryMode && !isResetMode && (
             <div className="form-group">
               <label htmlFor="nombre_completo">
                 <span className="emoji-icon me-2">📝</span>
@@ -110,25 +146,51 @@ function Login({ onLogin }) {
             </div>
           )}
 
-          <div className="form-group">
-            <label htmlFor="password">
-              <span className="emoji-icon me-2">🔒</span>
-              Contraseña
-            </label>
-            <input
-              type="password"
-              className="form-control"
-              id="password"
-              name="password"
-              value={formData.password}
-              onChange={handleChange}
-              required
-              placeholder="Ingresa tu contraseña"
-              autoComplete={isLoginMode ? "current-password" : "new-password"}
-            />
-          </div>
+          {!isRecoveryMode && (
+            <div className="form-group">
+              <label htmlFor="password">
+                <span className="emoji-icon me-2">🔒</span>
+                {isResetMode ? 'Nueva contraseña' : 'Contraseña'}
+              </label>
+              <input
+                type="password"
+                className="form-control"
+                id="password"
+                name="password"
+                value={formData.password}
+                onChange={handleChange}
+                required
+                minLength={isResetMode ? 8 : undefined}
+                placeholder={isResetMode ? 'Ingresa la nueva contraseña' : 'Ingresa tu contraseña'}
+                autoComplete={isResetMode || !isLoginMode ? 'new-password' : 'current-password'}
+              />
+            </div>
+          )}
 
-          <button 
+          {isResetMode && (
+            <div className="form-group">
+              <label htmlFor="confirmPassword">
+                <span className="emoji-icon me-2">🔒</span>
+                Confirmar nueva contraseña
+              </label>
+              <input
+                type="password"
+                className="form-control"
+                id="confirmPassword"
+                value={confirmPassword}
+                onChange={(e) => {
+                  setConfirmPassword(e.target.value);
+                  setError('');
+                }}
+                required
+                minLength={8}
+                placeholder="Repite la nueva contraseña"
+                autoComplete="new-password"
+              />
+            </div>
+          )}
+
+          <button
             type="submit" 
             className="btn btn-primary btn-login"
             disabled={loading}
@@ -136,31 +198,78 @@ function Login({ onLogin }) {
             {loading ? (
               <>
                 <span className="spinner-border spinner-border-sm me-2" role="status"></span>
-                {isLoginMode ? 'Iniciando sesión...' : 'Registrando...'}
+                {isResetMode
+                  ? 'Restableciendo...'
+                  : isRecoveryMode
+                    ? 'Enviando enlace...'
+                    : isLoginMode
+                      ? 'Iniciando sesión...'
+                      : 'Registrando...'}
               </>
             ) : (
               <>
-                <span className="emoji-icon me-2">{isLoginMode ? '🔑' : '🆕'}</span>
-                {isLoginMode ? 'Iniciar Sesión' : 'Registrarse'}
+                <span className="emoji-icon me-2">
+                  {isResetMode ? '🔒' : isRecoveryMode ? '✉️' : isLoginMode ? '🔑' : '🆕'}
+                </span>
+                {isResetMode
+                  ? 'Restablecer contraseña'
+                  : isRecoveryMode
+                    ? 'Enviar enlace'
+                    : isLoginMode
+                      ? 'Iniciar Sesión'
+                      : 'Registrarse'}
               </>
             )}
           </button>
         </form>
 
-        <div className="login-footer">
-          <button 
-            className="btn btn-link"
-            onClick={() => {
-              setIsLoginMode(!isLoginMode);
-              setError('');
-              setFormData({ username: '', password: '', nombre_completo: '' });
-            }}
-          >
-            {isLoginMode 
-              ? '¿No tienes cuenta? Regístrate aquí' 
-              : '¿Ya tienes cuenta? Inicia sesión'}
-          </button>
-        </div>
+        {!isResetMode && (
+          <div className="login-footer">
+            {isRecoveryMode ? (
+              <button
+                type="button"
+                className="btn btn-link"
+                onClick={() => {
+                  setIsRecoveryMode(false);
+                  setError('');
+                  setSuccess('');
+                }}
+              >
+                Volver a iniciar sesión
+              </button>
+            ) : (
+              <>
+                {isLoginMode && (
+                  <button
+                    type="button"
+                    className="btn btn-link"
+                    onClick={() => {
+                      setIsRecoveryMode(true);
+                      setError('');
+                      setSuccess('');
+                    }}
+                  >
+                    ¿Olvidaste tu contraseña?
+                  </button>
+                )}
+                <button
+                  type="button"
+                  className="btn btn-link"
+                  onClick={() => {
+                    setIsLoginMode(!isLoginMode);
+                    setError('');
+                    setSuccess('');
+                    setFormData({ username: '', password: '', nombre_completo: '' });
+                  }}
+                >
+                  {isLoginMode
+                    ? '¿No tienes cuenta? Regístrate aquí'
+                    : '¿Ya tienes cuenta? Inicia sesión'}
+                </button>
+              </>
+            )}
+          </div>
+        )}
       </div>
     </div>
   );

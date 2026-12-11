@@ -17,6 +17,19 @@ export const login = async (username, password) => {
   return response.data;
 };
 
+export const requestPasswordReset = async (email) => {
+  const response = await api.post(`${AUTH_BASE}/forgot-password`, { email });
+  return response.data;
+};
+
+export const resetPassword = async (token, newPassword) => {
+  const response = await api.post(`${AUTH_BASE}/reset-password`, {
+    token,
+    new_password: newPassword
+  });
+  return response.data;
+};
+
 export const register = async (username, password, nombre_completo) => {
   // El backend no expone registro público; se debe crear el usuario por admin.
   throw new Error('El registro público no está habilitado. Contactá al administrador para crear el usuario.');

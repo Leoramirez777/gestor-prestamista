@@ -33,8 +33,16 @@ pip install -r requirements.txt
 # Copiar el archivo de ejemplo
 copy .env.example .env
 
-# Editar .env con tus credenciales de base de datos
+# Editar .env con tus credenciales de base de datos y correo SMTP
 ```
+
+Para habilitar la recuperación de contraseñas, configura `SMTP_HOST`, `SMTP_PORT`,
+`SMTP_USER`, `SMTP_PASSWORD` y `SMTP_FROM` en `.env`. Con Gmail, utiliza una
+contraseña de aplicación (no la contraseña normal de la cuenta) y activa la
+verificación en dos pasos. `FRONTEND_URL` debe apuntar a la dirección desde la
+que los usuarios abrirán el enlace recibido por correo. Cada cuenta debe tener
+un correo único registrado para poder iniciar sesión con él y recuperar su
+contraseña.
 
 5. Crear la base de datos:
 ```sql
